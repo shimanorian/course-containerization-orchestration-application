@@ -34,7 +34,7 @@ spec:
               done
       containers:
         - name: app
-          image: ghcr.io/shimanorian/course-containerization-orchestration-application:sha-dbb53e1
+          image: ghcr.io/shimanorian/course-containerization-orchestration-application:sha-a3ac211
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
