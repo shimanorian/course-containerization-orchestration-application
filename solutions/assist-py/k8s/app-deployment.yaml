@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: yamaleeva-app
 spec:
-  replicas: 1
+  replicas: 4
   selector:
     matchLabels:
       app: yamaleeva-app
@@ -12,6 +12,13 @@ spec:
       labels:
         app: yamaleeva-app
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: yamaleeva-app
       initContainers:
         - name: wait-for-postgres
           image: postgres:15
@@ -27,8 +34,8 @@ spec:
               done
       containers:
         - name: app
-          image: yamaleeva-assist-py:lab5
-          imagePullPolicy: Never
+          image: ghcr.io/shimanorian/course-containerization-orchestration-application:sha-dbb53e1
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 8083
